@@ -135,7 +135,7 @@ const Index = () => {
       {/* Footer */}
       <footer className="border-t mt-12 py-6">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          <p>Built with ❤️ to help students understand algorithms</p>
+          
         </div>
       </footer>
     </div>
