@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Algorithm Visualizer Design System
+   A sleek, terminal-inspired dark theme with vibrant accents
+   Colors optimized for educational clarity
+*/
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 20% 10%;
+
+    --card: 220 20% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 220 20% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 173 80% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 92%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 173 80% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 173 80% 40%;
+
+    --radius: 0.75rem;
+
+    /* Algorithm Visualizer Custom Colors */
+    --algo-comparing: 330 80% 60%;
+    --algo-comparing-foreground: 0 0% 100%;
+    --algo-active: 35 95% 55%;
+    --algo-active-foreground: 0 0% 10%;
+    --algo-sorted: 150 70% 45%;
+    --algo-sorted-foreground: 0 0% 100%;
+    --algo-searching: 260 70% 60%;
+    --algo-searching-foreground: 0 0% 100%;
+    --algo-found: 150 70% 45%;
+    --algo-found-foreground: 0 0% 100%;
+    --algo-pivot: 280 70% 55%;
+    --algo-pivot-foreground: 0 0% 100%;
+    --algo-default: 220 15% 92%;
+    --algo-default-foreground: 220 20% 20%;
+    
+    /* Code panel */
+    --code-bg: 220 20% 96%;
+    --code-line-active: 173 80% 90%;
+    --code-line-number: 220 10% 60%;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 173 80% 50%;
+    --primary-foreground: 222 47% 8%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 60%;
+
+    --accent: 173 80% 50%;
+    --accent-foreground: 222 47% 8%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 173 80% 50%;
+
+    /* Algorithm Visualizer Custom Colors - Dark Mode */
+    --algo-comparing: 330 85% 65%;
+    --algo-comparing-foreground: 0 0% 100%;
+    --algo-active: 35 100% 60%;
+    --algo-active-foreground: 0 0% 10%;
+    --algo-sorted: 150 75% 50%;
+    --algo-sorted-foreground: 0 0% 10%;
+    --algo-searching: 260 75% 65%;
+    --algo-searching-foreground: 0 0% 100%;
+    --algo-found: 150 75% 50%;
+    --algo-found-foreground: 0 0% 10%;
+    --algo-pivot: 280 75% 60%;
+    --algo-pivot-foreground: 0 0% 100%;
+    --algo-default: 217 33% 20%;
+    --algo-default-foreground: 210 40% 96%;
+    
+    /* Code panel */
+    --code-bg: 222 47% 6%;
+    --code-line-active: 173 80% 20%;
+    --code-line-number: 215 20% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  /* Number Box States */
+  .number-box {
+    @apply relative flex items-center justify-center rounded-lg border-2 font-mono text-lg font-bold transition-all duration-300;
+    min-width: 3.5rem;
+    height: 3.5rem;
+    background: hsl(var(--algo-default));
+    color: hsl(var(--algo-default-foreground));
+    border-color: transparent;
+  }
+
+  .number-box.comparing {
+    background: hsl(var(--algo-comparing));
+    color: hsl(var(--algo-comparing-foreground));
+    border-color: hsl(var(--algo-comparing));
+    box-shadow: 0 0 20px hsl(var(--algo-comparing) / 0.5);
+    transform: scale(1.1);
+  }
+
+  .number-box.active {
+    background: hsl(var(--algo-active));
+    color: hsl(var(--algo-active-foreground));
+    border-color: hsl(var(--algo-active));
+    box-shadow: 0 0 20px hsl(var(--algo-active) / 0.5);
+  }
+
+  .number-box.sorted {
+    background: hsl(var(--algo-sorted));
+    color: hsl(var(--algo-sorted-foreground));
+    border-color: hsl(var(--algo-sorted));
+  }
+
+  .number-box.searching {
+    background: hsl(var(--algo-searching));
+    color: hsl(var(--algo-searching-foreground));
+    border-color: hsl(var(--algo-searching));
+    box-shadow: 0 0 20px hsl(var(--algo-searching) / 0.5);
+  }
+
+  .number-box.found {
+    background: hsl(var(--algo-found));
+    color: hsl(var(--algo-found-foreground));
+    border-color: hsl(var(--algo-found));
+    box-shadow: 0 0 25px hsl(var(--algo-found) / 0.6);
+    transform: scale(1.15);
+  }
+
+  .number-box.pivot {
+    background: hsl(var(--algo-pivot));
+    color: hsl(var(--algo-pivot-foreground));
+    border-color: hsl(var(--algo-pivot));
+    box-shadow: 0 0 20px hsl(var(--algo-pivot) / 0.5);
+  }
+
+  .number-box.swapping {
+    animation: swap-pulse 0.3s ease-in-out;
+  }
+
+  /* Pointer indicators */
+  .pointer-indicator {
+    @apply absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs font-bold;
+  }
+
+  /* Code block styling */
+  .code-panel {
+    @apply rounded-lg p-4 font-mono text-sm;
+    background: hsl(var(--code-bg));
+  }
+
+  .code-line {
+    @apply px-3 py-1 rounded transition-all duration-200;
+  }
+
+  .code-line.active {
+    background: hsl(var(--code-line-active));
+    @apply font-semibold;
+  }
+
+  .code-line-number {
+    @apply inline-block w-8 text-right mr-4;
+    color: hsl(var(--code-line-number));
+  }
+
+  /* Glass effect panels */
+  .glass-panel {
+    @apply rounded-xl border backdrop-blur-sm;
+    background: hsl(var(--card) / 0.8);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(173 80% 70%));
+  }
+
+  /* Complexity badge */
+  .complexity-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+    background: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+  }
+
+  .complexity-badge.good {
+    background: hsl(150 75% 50% / 0.15);
+    color: hsl(150 75% 45%);
+  }
+
+  .complexity-badge.medium {
+    background: hsl(35 100% 60% / 0.15);
+    color: hsl(35 100% 45%);
+  }
+
+  .complexity-badge.bad {
+    background: hsl(0 80% 60% / 0.15);
+    color: hsl(0 80% 50%);
+  }
+}
+
+@layer utilities {
+  .animate-swap {
+    animation: swap-pulse 0.3s ease-in-out;
+  }
+}
+
+@keyframes swap-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2) translateY(-8px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
